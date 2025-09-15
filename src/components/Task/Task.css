@@ -25,3 +25,7 @@
   background-color: var(--color-background-100);
   cursor: pointer;
 }
+
+.hide {
+  display: none;
+}
