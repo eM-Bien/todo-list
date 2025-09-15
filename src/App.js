@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import initialTasks from "./consts/initialTasks";
 import STATUSES from "./consts/statuses";
@@ -12,17 +12,11 @@ import { CreateTaskForm } from "./components/CreateTaskForm/CreateTaskForm";
 import { addTask, deleteTask, updateTask } from "./utils/taskHandlers";
 
 import "./App.css";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 function App() {
-  const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem("tasks");
-    return saved ? JSON.parse(saved) : initialTasks;
-  });
+  const [tasks, setTasks] = useLocalStorage("tasks", initialTasks);
   const [showModal, setShowModal] = useState(false);
-
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-  }, [tasks]);
 
   const handleDeleteTask = (id) => {
     setTasks((prev) => deleteTask(prev, id));
