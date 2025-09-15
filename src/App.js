@@ -9,6 +9,8 @@ import { TasksList } from "./components/TasksList/TasksList";
 import { Main } from "./components/Main/Main";
 import { CreateTaskForm } from "./components/CreateTaskForm/CreateTaskForm";
 
+import { addTask, deleteTask, updateTask } from "./utils/taskHandlers";
+
 import "./App.css";
 
 function App() {
@@ -23,19 +25,15 @@ function App() {
   }, [tasks]);
 
   const handleDeleteTask = (id) => {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
+    setTasks((prev) => deleteTask(prev, id));
   };
 
-  const handleAddNewTask = (task) => {
-    setTasks((prev) => [...prev, task]);
+  const handleAddTask = (task) => {
+    setTasks((prev) => addTask(prev, task));
   };
 
-  const handleUpdateTaskStatus = (id, newStatus) => {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, status: newStatus } : task
-      )
-    );
+  const handleUpdateTask = (id, newStatus) => {
+    setTasks((prev) => updateTask(prev, id, newStatus));
   };
 
   return (
@@ -50,13 +48,13 @@ function App() {
             title={label}
             status={key}
             tasks={tasks}
-            onStatusChange={handleUpdateTaskStatus}
+            onStatusChange={handleUpdateTask}
             onDelete={handleDeleteTask}
           />
         ))}
         {showModal && (
           <CreateTaskForm
-            onAdd={handleAddNewTask}
+            onAdd={handleAddTask}
             onClose={() => setShowModal(false)}
           />
         )}
