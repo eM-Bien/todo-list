@@ -1,0 +1,10 @@
+.create-task-btn {
+  padding: 1vh;
+  border-radius: 1vh;
+  border: none;
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+  font-size: 1.6rem;
+  font-weight: bold;
+  cursor: pointer;
+}

@@ -1,0 +1,21 @@
+.todo-tasks {
+  margin-top: 2.4rem;
+  width: 100%;
+  max-width: 30vw;
+  background-color: var(--color-background-500);
+  border-radius: 0.9rem;
+  overflow: auto;
+  position: relative;
+}
+
+.todo-tasks-header {
+  padding: 1.8rem;
+  font-size: 1.6rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 1.2rem 2.4rem rgba(0, 0, 0, 0.2);
+}
+
+.todo-list {
+  padding: 1.8rem;
+  list-style: none;
+}
