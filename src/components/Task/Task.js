@@ -2,7 +2,7 @@ import "./Task.css";
 
 export function Task({ task, onStatusChange, onDelete }) {
   return (
-    <li key={task.id} className="task-container">
+    <li className="task-container">
       <h3
         className={`task-header ${task.status === "done" ? "task-done" : ""}`}
       >

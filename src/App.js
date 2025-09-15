@@ -45,7 +45,7 @@ function App() {
         {STATUSES.map(({ key, label }) => (
           <TasksList
             key={key}
-            title={label}
+            label={label}
             status={key}
             tasks={tasks}
             onStatusChange={handleUpdateTask}
