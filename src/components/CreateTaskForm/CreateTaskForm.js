@@ -31,7 +31,7 @@ export function CreateTaskForm({ onAdd, onClose }) {
             placeholder="what are you planning to do?"
             onChange={(e) => setText(e.target.value)}
           />
-          <button className="form-btn create-task-form-btn" type="sumbit">
+          <button className="form-btn create-task-form-btn" type="submit">
             Add
           </button>
         </form>
